@@ -1,13 +1,13 @@
 {
  "generated": "2026-11",
  "totals": {
-  "sessions": 6377,
+  "sessions": 6376,
   "subagent_sessions": 14005,
   "interactive_sessions": 1087,
-  "automated_sessions": 5290,
-  "active_days": 152,
-  "human_prompts": 45492,
-  "tool_calls": 453959,
+  "automated_sessions": 5289,
+  "active_days": 151,
+  "human_prompts": 45490,
+  "tool_calls": 453958,
   "tool_error_rate": 0.049,
   "claude_code_versions": 73,
   "mcp_servers": 39,
@@ -171,7 +171,7 @@
   ],
   [
    "StructuredOutput",
-   6175
+   6174
   ],
   [
    "Artifact",
