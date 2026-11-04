@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Code, in practice</title>
+<meta name="description" content="How an artist and filmmaker runs Claude Code day to day: sessions, sub-agents, tools, and the guardrails that stop it from sending anything without a human go. Aggregates only, updated daily.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap">
+<style>
+/* Layout: one reading column, each section = one claim + one chart + where the number comes from */
+:root{
+  --bg:#f5f3ee; --surface:#fffdf8; --fg:#1d1b17; --muted:#6b665c; --line:#e2ddd2;
+  --ink:#1d1b17; --accent:#b4441f; --accent2:#2f5d7c; --ok:#2f6d4f; --grid:#e9e4d9;
+  --display:"Fraunces",Georgia,serif; --sans:"IBM Plex Sans",-apple-system,system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141311; --surface:#1c1a17; --fg:#ece7dc; --muted:#a39d90; --line:#2f2c27;
+  --ink:#ece7dc; --accent:#e2774f; --accent2:#7fb0d3; --ok:#6fbf93; --grid:#2a2723; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141311; --surface:#1c1a17; --fg:#ece7dc; --muted:#a39d90; --line:#2f2c27;
+  --ink:#ece7dc; --accent:#e2774f; --accent2:#7fb0d3; --ok:#6fbf93; --grid:#2a2723; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+main{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1{font:650 clamp(2rem,5vw,3.1rem)/1.05 var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 1.45rem/1.2 var(--display);margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 12px;max-width:66ch} .muted{color:var(--muted)} a{color:var(--accent2)}
+.eyebrow{font:500 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.lede{font-size:1.12rem;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fact{background:var(--surface);padding:14px 16px;min-width:0}
+.fact b{display:block;font:600 1.6rem/1.1 var(--display);font-variant-numeric:tabular-nums}
+.fact span{font-size:.82rem;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:6px;font:500 .72rem var(--mono);color:var(--ok)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 12px 8px;overflow-x:auto}
+.chart svg{max-width:100%;height:auto}
+.src{font:400 .78rem var(--mono);color:var(--muted);margin-top:8px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="eyebrow">Ismaël Joffroy Chandoutis · artist and filmmaker, Paris</p>
+  <h1>Claude Code, in practice</h1>
+  <p class="lede" style="margin-top:14px">One person running Claude Code as the operating layer of a studio: films in post-production, research, mail, a fleet of machines. This page measures the method, not the volume. Every figure is an aggregate computed from local session logs; no message, project name or person ever leaves the machine.</p>
+  <div class="facts" id="facts" aria-live="polite"></div>
+  <p class="src" id="updated"></p>
+</header>
+
+<section>
+  <h2>Nothing is sent without a human go</h2>
+  <p>A hook blocks every command that would send a message to a person (mail, messaging apps) until a human message containing <code>go envoi &lt;name&gt;</code> arms it, for thirty minutes and one message. Blocked attempts went down month after month while approved sends went up: sessions learned the rule instead of running into it.</p>
+  <div class="chart" id="c-gate"></div>
+  <p class="src">Source: the hook's own log, from 17 July 2026 (first month partial), test sessions excluded. "Lock tampering" = a session trying to create or edit the arming flag itself, always refused.</p>
+</section>
+
+<section>
+  <h2>Fewer blank cheques</h2>
+  <p>In June almost every message ran with permissions bypassed. By October most ran in auto mode, where a classifier reviews each action, or in default mode, where risky actions ask first. Same volume of work, less trust handed over blindly.</p>
+  <div class="chart" id="c-perm"></div>
+  <p class="src">Source: permission mode recorded on each message in the session logs.</p>
+</section>
+
+<section>
+  <h2>Sessions and sub-agents</h2>
+  <p>Sessions with a human are the ones someone talks to. Scheduled and bot sessions run alone (morning brief, inbox sweep, watchers). Sub-agent sessions are spawned by both to research, review or build in parallel, then report back.</p>
+  <div class="chart" id="c-sessions"></div>
+  <div class="chart" id="c-parallel" style="margin-top:12px"></div>
+  <p class="src">Source: session logs of the main machine, from June 2026 (the current month is partial). Second chart: sessions open at the same moment, human or scheduled; line = median day of the month, dashes = busiest day.</p>
+</section>
+
+<section>
+  <h2>What the agent actually does</h2>
+  <p>Tool calls, all sessions. MCP groups every connector (mail, calendar, browser, design tools) under one bar.</p>
+  <div class="chart" id="c-tools"></div>
+</section>
+
+<section>
+  <h2>Models, month by month</h2>
+  <div class="chart" id="c-models"></div>
+</section>
+
+<section>
+  <h2>Silent failures, written down</h2>
+  <p>The dominant failure in this setup is silence: an automation that did nothing and said nothing. Each one goes into a register with what did not happen, why nobody saw it, and the signal added so it shows next time. The method and anonymised cases are public in <a href="https://github.com/ismael-joffroy-chandoutis/proof-gate">proof-gate</a>; the inbox built on the same rule is <a href="https://github.com/ismael-joffroy-chandoutis/inboxt">inboxt</a>.</p>
+  <div class="facts" id="silence"></div>
+</section>
+
+<footer>
+  <p>Token volume and rank come live from <a id="vb-link" href="https://www.viberank.app/profile/ismael-joffroy-chandoutis">viberank</a> (cost in API-price equivalent, not what was paid). Everything else is recomputed every night from local logs by the scripts in this repository, which publish aggregates only.</p>
+  <p><a href="https://github.com/ismael-joffroy-chandoutis">github.com/ismael-joffroy-chandoutis</a> · <a href="https://ismaeljoffroychandoutis.com">ismaeljoffroychandoutis.com</a></p>
+</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js" integrity="sha384-XzQ+KW4LBWHv6FLjiPA1vjDz//oGlY8We4XROgpir5jHgg2+Qvo/6fT5TjbnqyYi" crossorigin="anonymous"></script>
+<script>
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt = n => n == null ? "–" : new Intl.NumberFormat("en-US").format(n);
+const big = n => n >= 1e9 ? (n / 1e9).toFixed(1) + " B" : n >= 1e6 ? (n / 1e6).toFixed(1) + " M" : fmt(n);
+const W = () => Math.max(300, Math.min(820, document.querySelector("main").clientWidth - 26));
+const fact = (v, l) => `<div class="fact"><b>${v}</b><span>${l}</span></div>`;
+
+async function load() {
+  const [P, G, S] = await Promise.all(["data/practice.json", "data/guardrails.json", "data/silence.json"].map(u => fetch(u).then(r => r.json())));
+  let vb = null;
+  try { vb = await fetch("https://www.viberank.app/api/profile/ismael-joffroy-chandoutis").then(r => r.json()); } catch (e) {}
+  const t = P.totals;
+  document.getElementById("facts").innerHTML =
+    fact(fmt(t.interactive_sessions), "sessions with a human") + fact(fmt(t.automated_sessions), "scheduled or bot sessions") +
+    fact(fmt(t.subagent_sessions), "sub-agent sessions") +
+    fact(fmt(t.tool_calls), "tool calls") +
+    fact(fmt(t.max_parallel_sessions), "sessions open at once, peak") +
+    (vb ? fact("#" + vb.rank + ' <span class="live"><i></i>live</span>', `on viberank · ${big(vb.totalTokens)} tokens`) : "");
+  document.getElementById("updated").textContent = "Aggregates computed " + P.generated.replace("T", " ") + " (Paris). Rank fetched live.";
+  document.getElementById("silence").innerHTML = fact(S.entries, "silent failures registered") + fact(S.since, "register opened") + fact(S.patterns, "recurring patterns");
+  draw(P, G);
+  window.addEventListener("resize", () => draw(P, G));
+}
+
+function draw(P, G) {
+  const ink = css("--ink"), grid = css("--grid"), a1 = css("--accent"), a2 = css("--accent2"), ok = css("--ok");
+  const style = { background: "transparent", color: ink, fontFamily: css("--mono"), fontSize: "11px" };
+  const months = P.months.map(m => ({ ...m, date: new Date(m.month + "-15") }));
+  const put = (id, el) => { const n = document.getElementById(id); n.replaceChildren(el); };
+
+  put("c-gate", Plot.plot({ width: W(), height: 260, style, marginLeft: 44, x: { type: "band", label: null },
+    y: { grid: true, label: "per month" }, color: { domain: ["Approved send (after a go)", "Blocked", "Lock tampering"], range: [ok, a1, a2], legend: true },
+    marks: [Plot.barY(G.months, { x: "month", y: "count", fill: "kind", tip: true, sort: { x: null } }), Plot.ruleY([0])] }));
+
+  const PM = { bypassPermissions: "Permissions bypassed", auto: "Auto mode (classifier)", default: "Ask first", acceptEdits: "Accept edits", plan: "Plan" };
+  const perm = months.flatMap(m => Object.entries(m.permission_modes || {}).map(([k, n]) => ({ month: m.month, mode: PM[k] || k, n })));
+  put("c-perm", Plot.plot({ width: W(), height: 240, style, marginLeft: 50, y: { label: "share of messages", percent: true }, x: { label: null, type: "band" },
+    color: { domain: ["Permissions bypassed", "Auto mode (classifier)", "Ask first", "Accept edits", "Plan"], range: [a1, ok, a2, css("--muted"), grid], legend: true },
+    marks: [Plot.barY(perm, Plot.stackY({ offset: "normalize", x: "month", y: "n", fill: "mode", order: ["Permissions bypassed", "Ask first", "Accept edits", "Plan", "Auto mode (classifier)"], tip: true }))] }));
+
+  const sess = months.flatMap(m => [{ date: m.date, n: m.interactive_sessions, k: "With a human" }, { date: m.date, n: m.automated_sessions, k: "Scheduled or bot" }, { date: m.date, n: m.subagent_sessions, k: "Sub-agents" }]);
+  put("c-sessions", Plot.plot({ width: W(), height: 260, style, marginLeft: 50, y: { grid: true, label: "sessions per month" }, x: { label: null },
+    color: { domain: ["With a human", "Scheduled or bot", "Sub-agents"], range: [a2, ok, a1], legend: true },
+    marks: [Plot.lineY(sess, { x: "date", y: "n", stroke: "k", strokeWidth: 2, tip: true }), Plot.dot(sess, { x: "date", y: "n", fill: "k", r: 3 }), Plot.ruleY([0])] }));
+
+  put("c-parallel", Plot.plot({ width: W(), height: 200, style, marginLeft: 50, y: { grid: true, label: "sessions open at once" }, x: { label: null },
+    marks: [Plot.areaY(months, { x: "date", y1: "median_parallel", y2: "max_parallel", fill: a2, fillOpacity: .18 }),
+            Plot.lineY(months, { x: "date", y: "median_parallel", stroke: a2, strokeWidth: 2, tip: true }),
+            Plot.lineY(months, { x: "date", y: "max_parallel", stroke: a2, strokeDasharray: "3,3" }), Plot.ruleY([0])] }));
+
+  const tools = P.tools_top.slice(0, 16).map(([name, n]) => ({ name, n }));
+  put("c-tools", Plot.plot({ width: W(), height: 30 + tools.length * 22, style, marginLeft: 130, x: { grid: true, label: "calls", tickFormat: "s" }, y: { label: null },
+    marks: [Plot.barX(tools, { y: "name", x: "n", fill: a2, sort: { y: "-x" }, tip: true }), Plot.ruleX([0])] }));
+
+  const fam = s => /opus/i.test(s) ? "Opus" : /sonnet/i.test(s) ? "Sonnet" : /haiku/i.test(s) ? "Haiku" : /fable/i.test(s) ? "Fable" : "Other models";
+  const mods = months.flatMap(m => Object.entries(m.models).map(([model, n]) => ({ month: m.month, family: fam(model), n })));
+  put("c-models", Plot.plot({ width: W(), height: 240, style, marginLeft: 50, y: { label: "share of replies", percent: true }, x: { label: null, type: "band" },
+    color: { domain: ["Opus", "Sonnet", "Haiku", "Fable", "Other models"], range: [a2, ok, css("--muted"), a1, grid], legend: true },
+    marks: [Plot.barY(mods, Plot.groupX({ y: "sum" }, { x: "month", y: "n", fill: "family", offset: "normalize", tip: true }))] }));
+}
+load().catch(e => { document.getElementById("updated").textContent = "Data failed to load: " + e.message; });
+</script>
+</body>
+</html>

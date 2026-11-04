@@ -1,0 +1,75 @@
+{
+ "source": "send-gate hook log, test sessions excluded",
+ "months": [
+  {
+   "month": "2026-07",
+   "kind": "Approved send (after a go)",
+   "count": 33
+  },
+  {
+   "month": "2026-07",
+   "kind": "Blocked",
+   "count": 59
+  },
+  {
+   "month": "2026-07",
+   "kind": "Lock tampering",
+   "count": 8
+  },
+  {
+   "month": "2026-08",
+   "kind": "Approved send (after a go)",
+   "count": 90
+  },
+  {
+   "month": "2026-08",
+   "kind": "Blocked",
+   "count": 55
+  },
+  {
+   "month": "2026-08",
+   "kind": "Lock tampering",
+   "count": 3
+  },
+  {
+   "month": "2026-09",
+   "kind": "Approved send (after a go)",
+   "count": 154
+  },
+  {
+   "month": "2026-09",
+   "kind": "Blocked",
+   "count": 42
+  },
+  {
+   "month": "2026-09",
+   "kind": "Lock tampering",
+   "count": 3
+  },
+  {
+   "month": "2026-10",
+   "kind": "Approved send (after a go)",
+   "count": 214
+  },
+  {
+   "month": "2026-10",
+   "kind": "Blocked",
+   "count": 33
+  },
+  {
+   "month": "2026-11",
+   "kind": "Approved send (after a go)",
+   "count": 9
+  },
+  {
+   "month": "2026-11",
+   "kind": "Blocked",
+   "count": 2
+  },
+  {
+   "month": "2026-11",
+   "kind": "Lock tampering",
+   "count": 3
+  }
+ ]
+}

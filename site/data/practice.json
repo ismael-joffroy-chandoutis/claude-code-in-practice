@@ -1,0 +1,278 @@
+{
+ "generated": "2026-11-04T04:19+01:00",
+ "totals": {
+  "sessions": 6799,
+  "subagent_sessions": 14529,
+  "interactive_sessions": 1104,
+  "automated_sessions": 5695,
+  "active_days": 155,
+  "human_prompts": 46971,
+  "tool_calls": 474012,
+  "tool_error_rate": 0.0496,
+  "claude_code_versions": 75,
+  "mcp_servers": 40,
+  "max_parallel_sessions": 17
+ },
+ "months": [
+  {
+   "month": "2026-06",
+   "sessions": 431,
+   "subagent_sessions": 4021,
+   "human_prompts": 6407,
+   "tool_calls": 56157,
+   "median_parallel": 4,
+   "max_parallel": 13,
+   "models": {
+    "claude-opus-4-8": 78572,
+    "claude-sonnet-4-6": 14057,
+    "claude-fable-5": 6284,
+    "claude-haiku-4-5-20251001": 1937,
+    "deepseek/deepseek-v4-pro-20260423": 8,
+    "qwen3.6:27b": 2
+   },
+   "interactive_sessions": 197,
+   "automated_sessions": 234,
+   "permission_modes": {
+    "bypassPermissions": 4964,
+    "acceptEdits": 81,
+    "auto": 294,
+    "default": 3,
+    "plan": 5
+   }
+  },
+  {
+   "month": "2026-07",
+   "sessions": 755,
+   "subagent_sessions": 4472,
+   "human_prompts": 6132,
+   "tool_calls": 73054,
+   "median_parallel": 4,
+   "max_parallel": 11,
+   "models": {
+    "claude-opus-4-8": 56977,
+    "claude-fable-5": 34944,
+    "claude-sonnet-5": 33142,
+    "claude-sonnet-4-6": 5768,
+    "claude-opus-5": 5210,
+    "claude-haiku-4-5-20251001": 194
+   },
+   "interactive_sessions": 309,
+   "automated_sessions": 446,
+   "permission_modes": {
+    "bypassPermissions": 2237,
+    "acceptEdits": 19,
+    "auto": 1584,
+    "default": 11
+   }
+  },
+  {
+   "month": "2026-08",
+   "sessions": 1484,
+   "subagent_sessions": 1962,
+   "human_prompts": 6675,
+   "tool_calls": 82325,
+   "median_parallel": 6,
+   "max_parallel": 16,
+   "models": {
+    "claude-opus-5": 80699,
+    "claude-sonnet-5": 31697,
+    "claude-fable-5": 25744,
+    "claude-opus-4-8": 9555,
+    "claude-opus-4-7": 864,
+    "claude-haiku-4-5-20251001": 171
+   },
+   "interactive_sessions": 219,
+   "automated_sessions": 1265,
+   "permission_modes": {
+    "bypassPermissions": 1740,
+    "default": 662,
+    "auto": 2679
+   }
+  },
+  {
+   "month": "2026-09",
+   "sessions": 1479,
+   "subagent_sessions": 1618,
+   "human_prompts": 11527,
+   "tool_calls": 113857,
+   "median_parallel": 5,
+   "max_parallel": 15,
+   "models": {
+    "claude-opus-5": 72937,
+    "claude-opus-5-5": 63963,
+    "claude-sonnet-5": 24315,
+    "claude-fable-5-1": 23580,
+    "claude-opus-4-8": 13483,
+    "claude-fable-5": 4377
+   },
+   "interactive_sessions": 208,
+   "automated_sessions": 1271,
+   "permission_modes": {
+    "bypassPermissions": 1187,
+    "auto": 6398,
+    "default": 695,
+    "acceptEdits": 1
+   }
+  },
+  {
+   "month": "2026-10",
+   "sessions": 2227,
+   "subagent_sessions": 1932,
+   "human_prompts": 14749,
+   "tool_calls": 128565,
+   "median_parallel": 4,
+   "max_parallel": 17,
+   "models": {
+    "claude-opus-5-5": 201512,
+    "claude-sonnet-5-5": 15359,
+    "claude-fable-5-1": 1298,
+    "claude-opus-4-7": 90,
+    "claude-haiku-5-5": 58,
+    "claude-haiku-4-5-20251001": 24
+   },
+   "interactive_sessions": 154,
+   "automated_sessions": 2073,
+   "permission_modes": {
+    "bypassPermissions": 578,
+    "default": 1287,
+    "auto": 6433,
+    "acceptEdits": 263
+   }
+  },
+  {
+   "month": "2026-11",
+   "sessions": 423,
+   "subagent_sessions": 524,
+   "human_prompts": 1481,
+   "tool_calls": 20054,
+   "median_parallel": 5,
+   "max_parallel": 6,
+   "models": {
+    "claude-opus-5-5": 31340,
+    "claude-sonnet-5-5": 1548
+   },
+   "interactive_sessions": 17,
+   "automated_sessions": 406,
+   "permission_modes": {
+    "bypassPermissions": 52,
+    "auto": 910,
+    "default": 337
+   }
+  }
+ ],
+ "tools_top": [
+  [
+   "Bash",
+   245144
+  ],
+  [
+   "Read",
+   57120
+  ],
+  [
+   "WebFetch",
+   40384
+  ],
+  [
+   "MCP",
+   37897
+  ],
+  [
+   "WebSearch",
+   37538
+  ],
+  [
+   "ToolSearch",
+   12321
+  ],
+  [
+   "Edit",
+   11673
+  ],
+  [
+   "StructuredOutput",
+   6433
+  ],
+  [
+   "Artifact",
+   6090
+  ],
+  [
+   "Write",
+   3752
+  ],
+  [
+   "Grep",
+   3151
+  ],
+  [
+   "SendMessage",
+   2553
+  ],
+  [
+   "Agent",
+   2541
+  ],
+  [
+   "Skill",
+   2134
+  ],
+  [
+   "Glob",
+   673
+  ],
+  [
+   "ScheduleWakeup",
+   604
+  ],
+  [
+   "TaskUpdate",
+   564
+  ],
+  [
+   "Monitor",
+   558
+  ],
+  [
+   "SendUserFile",
+   516
+  ],
+  [
+   "PushNotification",
+   504
+  ],
+  [
+   "AskUserQuestion",
+   449
+  ],
+  [
+   "TaskCreate",
+   362
+  ],
+  [
+   "TaskStop",
+   285
+  ],
+  [
+   "Workflow",
+   154
+  ],
+  [
+   "ListAgents",
+   144
+  ]
+ ],
+ "entrypoints": {
+  "cli": 1264454,
+  "sdk-cli": 140680,
+  "sdk-py": 15198,
+  "claude-desktop": 11409
+ },
+ "permission_modes": {
+  "bypassPermissions": 10758,
+  "default": 2995,
+  "auto": 18298,
+  "acceptEdits": 364,
+  "plan": 5
+ }
+}
