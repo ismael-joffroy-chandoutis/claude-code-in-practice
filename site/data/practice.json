@@ -1,16 +1,16 @@
 {
- "generated": "2026-11-04T04:19+01:00",
+ "generated": "2026-11",
  "totals": {
-  "sessions": 6799,
-  "subagent_sessions": 14529,
-  "interactive_sessions": 1104,
-  "automated_sessions": 5695,
-  "active_days": 155,
-  "human_prompts": 46971,
-  "tool_calls": 474012,
-  "tool_error_rate": 0.0496,
-  "claude_code_versions": 75,
-  "mcp_servers": 40,
+  "sessions": 6377,
+  "subagent_sessions": 14005,
+  "interactive_sessions": 1087,
+  "automated_sessions": 5290,
+  "active_days": 152,
+  "human_prompts": 45492,
+  "tool_calls": 453959,
+  "tool_error_rate": 0.049,
+  "claude_code_versions": 73,
+  "mcp_servers": 39,
   "max_parallel_sessions": 17
  },
  "months": [
@@ -138,88 +138,68 @@
     "auto": 6433,
     "acceptEdits": 263
    }
-  },
-  {
-   "month": "2026-11",
-   "sessions": 423,
-   "subagent_sessions": 524,
-   "human_prompts": 1481,
-   "tool_calls": 20054,
-   "median_parallel": 5,
-   "max_parallel": 6,
-   "models": {
-    "claude-opus-5-5": 31340,
-    "claude-sonnet-5-5": 1548
-   },
-   "interactive_sessions": 17,
-   "automated_sessions": 406,
-   "permission_modes": {
-    "bypassPermissions": 52,
-    "auto": 910,
-    "default": 337
-   }
   }
  ],
  "tools_top": [
   [
    "Bash",
-   245144
+   232705
   ],
   [
    "Read",
-   57120
+   54886
   ],
   [
    "WebFetch",
-   40384
-  ],
-  [
-   "MCP",
-   37897
+   39581
   ],
   [
    "WebSearch",
-   37538
+   37174
+  ],
+  [
+   "MCP",
+   36140
   ],
   [
    "ToolSearch",
-   12321
+   11878
   ],
   [
    "Edit",
-   11673
+   11262
   ],
   [
    "StructuredOutput",
-   6433
+   6175
   ],
   [
    "Artifact",
-   6090
+   5617
   ],
   [
    "Write",
-   3752
+   3660
   ],
   [
    "Grep",
-   3151
-  ],
-  [
-   "SendMessage",
-   2553
+   2672
   ],
   [
    "Agent",
-   2541
+   2524
+  ],
+  [
+   "SendMessage",
+   2499
   ],
   [
    "Skill",
-   2134
+   2085
   ],
   [
    "Glob",
-   673
+   643
   ],
   [
    "ScheduleWakeup",
@@ -231,19 +211,19 @@
   ],
   [
    "Monitor",
-   558
+   533
   ],
   [
    "SendUserFile",
-   516
+   503
   ],
   [
    "PushNotification",
-   504
+   479
   ],
   [
    "AskUserQuestion",
-   449
+   445
   ],
   [
    "TaskCreate",
@@ -251,7 +231,7 @@
   ],
   [
    "TaskStop",
-   285
+   262
   ],
   [
    "Workflow",
@@ -259,20 +239,7 @@
   ],
   [
    "ListAgents",
-   144
+   140
   ]
- ],
- "entrypoints": {
-  "cli": 1264454,
-  "sdk-cli": 140680,
-  "sdk-py": 15198,
-  "claude-desktop": 11409
- },
- "permission_modes": {
-  "bypassPermissions": 10758,
-  "default": 2995,
-  "auto": 18298,
-  "acceptEdits": 364,
-  "plan": 5
- }
+ ]
 }

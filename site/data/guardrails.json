@@ -55,21 +55,6 @@
    "month": "2026-10",
    "kind": "Blocked",
    "count": 33
-  },
-  {
-   "month": "2026-11",
-   "kind": "Approved send (after a go)",
-   "count": 9
-  },
-  {
-   "month": "2026-11",
-   "kind": "Blocked",
-   "count": 2
-  },
-  {
-   "month": "2026-11",
-   "kind": "Lock tampering",
-   "count": 3
   }
  ]
 }

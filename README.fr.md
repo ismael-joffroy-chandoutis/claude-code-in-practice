@@ -1,8 +1,12 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="banner.svg"><img src="banner-light.svg" alt="Claude Code, in practice" width="100%"></picture>
+
 [English](README.md) · [Français](README.fr.md)
 
 # Claude Code, en pratique
 
 Comment une personne fait tourner Claude Code comme la couche d'exploitation d'un atelier : films en postproduction, recherche, mails, une flotte de machines. La page mesure la méthode plutôt que le volume : sessions avec un humain et sessions qui tournent seules, sous-agents, travail en parallèle, outils appelés par l'agent, modèles qui répondent, et les garde-fous qui l'empêchent d'envoyer quoi que ce soit à une personne sans un go humain.
+
+<img src="monde.jpg" alt="image-monde" width="100%">
 
 **Page :** https://ismael-joffroy-chandoutis.github.io/claude-code-in-practice/
 
@@ -10,10 +14,10 @@ Construit par Ismaël Joffroy Chandoutis, artiste et cinéaste, avec Claude Code
 
 ## Ce qui est mesuré
 
-Chiffres calculés à partir des journaux de sessions de la machine principale (depuis juin 2026) :
+Chiffres mensuels, mois terminés seulement, tirés des journaux de sessions de la machine principale (depuis juin 2026) :
 
 - sessions avec un humain, sessions planifiées ou de bots, sessions de sous-agents ;
-- sessions ouvertes au même moment, par jour ;
+- sessions ouvertes au même moment (médiane et jour le plus chargé de chaque mois) ;
 - appels d'outils par outil (tous les connecteurs regroupés sous MCP) ;
 - part des réponses par famille de modèles ;
 - mode de permission de chaque message (contourné, mode auto avec classifieur, demander d'abord) ;
@@ -33,8 +37,16 @@ scripts/update.sh            # calcule site/data/*.json depuis ~/.claude/project
 python3 -m http.server --directory site
 ```
 
-`scripts/update.sh --push` commite et pousse les nouveaux agrégats ; sur la machine de l'auteur, il tourne une fois par nuit.
+`scripts/update.sh --push` commite et pousse les nouveaux agrégats ; sur la machine de l'auteur, il tourne le 2 de chaque mois et ne publie que les mois terminés : les données ne disent jamais quels jours ni à quelles heures on a travaillé.
 
 ## Licence
 
 Code MIT. Textes et graphiques CC BY 4.0.
+
+---
+
+État vérifié au 4 novembre 2026.
+
+Ismaël Joffroy Chandoutis, 2026. Code sous licence [MIT](LICENSE), textes et graphiques sous CC BY 4.0.
+
+Par [Ismaël Joffroy Chandoutis](https://ismaeljoffroychandoutis.com).

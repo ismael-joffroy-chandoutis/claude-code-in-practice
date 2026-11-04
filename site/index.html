@@ -70,7 +70,7 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
   <p>Sessions with a human are the ones someone talks to. Scheduled and bot sessions run alone (morning brief, inbox sweep, watchers). Sub-agent sessions are spawned by both to research, review or build in parallel, then report back.</p>
   <div class="chart" id="c-sessions"></div>
   <div class="chart" id="c-parallel" style="margin-top:12px"></div>
-  <p class="src">Source: session logs of the main machine, from June 2026 (the current month is partial). Second chart: sessions open at the same moment, human or scheduled; line = median day of the month, dashes = busiest day.</p>
+  <p class="src">Source: session logs of the main machine, from June 2026 (completed months only). Second chart: sessions open at the same moment, human or scheduled; line = median day of the month, dashes = busiest day.</p>
 </section>
 
 <section>
@@ -91,7 +91,7 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
 </section>
 
 <footer>
-  <p>Token volume and rank come live from <a id="vb-link" href="https://www.viberank.app/profile/ismael-joffroy-chandoutis">viberank</a> (cost in API-price equivalent, not what was paid). Everything else is recomputed every night from local logs by the scripts in this repository, which publish aggregates only.</p>
+  <p>Token volume and rank come live from <a id="vb-link" href="https://www.viberank.app/profile/ismael-joffroy-chandoutis">viberank</a> (cost in API-price equivalent, not what was paid). Everything else is recomputed from local logs by the scripts in this repository, which publish monthly aggregates of completed months only.</p>
   <p><a href="https://github.com/ismael-joffroy-chandoutis">github.com/ismael-joffroy-chandoutis</a> · <a href="https://ismaeljoffroychandoutis.com">ismaeljoffroychandoutis.com</a></p>
 </footer>
 </main>
@@ -116,7 +116,8 @@ async function load() {
     fact(fmt(t.tool_calls), "tool calls") +
     fact(fmt(t.max_parallel_sessions), "sessions open at once, peak") +
     (vb ? fact("#" + vb.rank + ' <span class="live"><i></i>live</span>', `on viberank · ${big(vb.totalTokens)} tokens`) : "");
-  document.getElementById("updated").textContent = "Aggregates computed " + P.generated.replace("T", " ") + " (Paris). Rank fetched live.";
+  const [y, mo] = P.generated.split("-");
+  document.getElementById("updated").textContent = "Monthly aggregates, completed months only, updated " + new Date(+y, +mo - 1, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" }) + ". Rank fetched live from viberank.";
   document.getElementById("silence").innerHTML = fact(S.entries, "silent failures registered") + fact(S.since, "register opened") + fact(S.patterns, "recurring patterns");
   draw(P, G);
   window.addEventListener("resize", () => draw(P, G));

@@ -2,7 +2,7 @@
 # Agrège sessions-meta.jsonl en deux fichiers :
 #   public.json  : agrégats sans nom de projet, sans titre, sans texte (candidat à la publication)
 #   private.json : diagnostic (projets, nuits, erreurs), reste sur le disque
-import json, sys, collections
+import json, os, sys, collections
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -35,9 +35,13 @@ days = set()
 inter_month = C()
 perm_month = collections.defaultdict(C)
 
+# CUTOFF=AAAA-MM : on ne garde que les événements d'avant ce mois (mois terminés seulement).
+CUTOFF = os.environ.get("CUTOFF", "")
 for line in open(src):
     r = json.loads(line)
     ev = r.get("ev") or []
+    if CUTOFF:
+        ev = [e for e in ev if e.get("t", "")[:7] < CUTOFF]
     if not ev:
         continue
     times = [t for t in (ts(e["t"]) for e in ev) if t]

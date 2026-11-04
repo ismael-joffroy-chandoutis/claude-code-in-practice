@@ -1,8 +1,12 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="banner.svg"><img src="banner-light.svg" alt="Claude Code, in practice" width="100%"></picture>
+
 [English](README.md) · [Français](README.fr.md)
 
 # Claude Code, in practice
 
 How one person runs Claude Code as the operating layer of a studio: films in post-production, research, mail, a fleet of machines. The page measures the method rather than the volume: sessions with a human and sessions that run alone, sub-agents, parallel work, which tools the agent calls, which models answer, and the guardrails that stop it from sending anything to a person without a human go.
+
+<img src="monde.jpg" alt="image-monde" width="100%">
 
 **Page:** https://ismael-joffroy-chandoutis.github.io/claude-code-in-practice/
 
@@ -10,10 +14,10 @@ Built by Ismaël Joffroy Chandoutis, artist and filmmaker, with Claude Code.
 
 ## What is measured
 
-Figures computed from the session logs of the main machine (June 2026 onwards):
+Monthly figures, completed months only, from the session logs of the main machine (June 2026 onwards):
 
 - sessions with a human, scheduled or bot sessions, sub-agent sessions;
-- sessions open at the same moment, per day;
+- sessions open at the same moment (median and busiest day of each month);
 - tool calls by tool (all connectors grouped as MCP);
 - share of replies by model family;
 - permission mode of each message (bypassed, auto mode with a classifier, ask first);
@@ -33,8 +37,16 @@ scripts/update.sh            # computes site/data/*.json from ~/.claude/projects
 python3 -m http.server --directory site
 ```
 
-`scripts/update.sh --push` commits and pushes the new aggregates; on the author's machine it runs once a night.
+`scripts/update.sh --push` commits and pushes the new aggregates; on the author's machine it runs on the 2nd of each month and publishes completed months only, so the data never shows which days or hours were worked.
 
 ## Licence
 
 Code MIT. Text and charts CC BY 4.0.
+
+---
+
+State verified on 4 November 2026.
+
+Ismaël Joffroy Chandoutis, 2026. Code under the [MIT](LICENSE) licence, texts and charts under CC BY 4.0.
+
+By [Ismaël Joffroy Chandoutis](https://ismaeljoffroychandoutis.com).
