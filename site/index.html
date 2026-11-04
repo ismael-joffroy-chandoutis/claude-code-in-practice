@@ -53,14 +53,14 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
 
 <section>
   <h2>Nothing is sent without a human go</h2>
-  <p>A hook blocks every command that would send a message to a person (mail, messaging apps) until a human message containing <code>go envoi &lt;name&gt;</code> arms it, for thirty minutes and one message. Blocked attempts went down month after month while approved sends went up: sessions learned the rule instead of running into it.</p>
+  <p>A hook blocks every command that would send a message to a person (mail, messaging apps) until a human message containing <code>go envoi &lt;name&gt;</code> arms it, for thirty minutes and one message. From July to October, blocked attempts went down each month (59, 55, 42, 33) while sends approved after a go went up (33, 90, 154, 214).</p>
   <div class="chart" id="c-gate"></div>
   <p class="src">Source: the hook's own log, from 17 July 2026 (first month partial), test sessions excluded. "Lock tampering" = a session trying to create or edit the arming flag itself, always refused.</p>
 </section>
 
 <section>
   <h2>Fewer blank cheques</h2>
-  <p>In June almost every message ran with permissions bypassed. By October most ran in auto mode, where a classifier reviews each action, or in default mode, where risky actions ask first. Same volume of work, less trust handed over blindly.</p>
+  <p>In June almost every message ran with permissions bypassed. By October most ran in auto mode, where a classifier reviews each action, or in default mode, where risky actions ask first. Over the same months the volume of work went up.</p>
   <div class="chart" id="c-perm"></div>
   <p class="src">Source: permission mode recorded on each message in the session logs.</p>
 </section>

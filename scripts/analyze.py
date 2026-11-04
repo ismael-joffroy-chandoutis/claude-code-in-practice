@@ -41,7 +41,7 @@ for line in open(src):
     r = json.loads(line)
     ev = r.get("ev") or []
     if CUTOFF:
-        ev = [e for e in ev if e.get("t", "")[:7] < CUTOFF]
+        ev = [e for e in ev if (t := ts(e.get("t") or "")) and t.strftime("%Y-%m") < CUTOFF]
     if not ev:
         continue
     times = [t for t in (ts(e["t"]) for e in ev) if t]

@@ -14,7 +14,7 @@ n=$(/usr/bin/find "$LOGS/" -name "*.jsonl" 2>/dev/null | wc -l | tr -d ' ')
 [ "$n" -gt 1000 ] || { echo "journaux introuvables ou trop peu nombreux ($n) dans $LOGS, rien publié" >&2; exit 2; }
 
 nice -n 19 python3 scripts/extract.py "$LOGS" private/sessions-meta.jsonl 4 > private/extract.log
-(cd private && CUTOFF="$(date +%Y-%m)" python3 ../scripts/analyze.py sessions-meta.jsonl > /dev/null)
+(cd private && CUTOFF="$(TZ=Europe/Paris date +%Y-%m)" python3 ../scripts/analyze.py sessions-meta.jsonl > /dev/null)
 
 /usr/bin/grep -E "^20[0-9-]+ [0-9:]+ (BLOCK|ALLOW|ARM|BLOCK\(flag-touch\)) " "$GATE_LOG" \
   | /usr/bin/grep -v -E "sid=(t|t[0-9]|test[^ ]*) " | awk '{print substr($1,1,7), $3}' | sort | uniq -c \
@@ -26,7 +26,7 @@ import datetime
 p = json.load(open("private/public.json"))
 p.pop("heat_weekday_hour", None)          # heures de la journée : gardées privées
 # Seuls les mois terminés sortent : un mois en cours recalculé chaque nuit trahirait les jours travaillés.
-cur = datetime.date.today().strftime("%Y-%m")
+cur = datetime.datetime.now(__import__("zoneinfo").ZoneInfo("Europe/Paris")).strftime("%Y-%m")
 p["months"] = [m for m in p["months"] if m["month"] < cur]
 p["generated"] = datetime.date.today().strftime("%Y-%m")
 p.pop("entrypoints", None); p.pop("permission_modes", None)
