@@ -1,16 +1,16 @@
 {
- "generated": "2026-11",
+ "generated": "2026-12",
  "totals": {
-  "sessions": 6376,
-  "subagent_sessions": 14005,
-  "interactive_sessions": 1087,
-  "automated_sessions": 5289,
-  "active_days": 151,
-  "human_prompts": 45490,
-  "tool_calls": 453958,
-  "tool_error_rate": 0.049,
-  "claude_code_versions": 73,
-  "mcp_servers": 39,
+  "sessions": 9458,
+  "subagent_sessions": 19435,
+  "interactive_sessions": 1314,
+  "automated_sessions": 8144,
+  "active_days": 181,
+  "human_prompts": 69334,
+  "tool_calls": 683300,
+  "tool_error_rate": 0.0507,
+  "claude_code_versions": 87,
+  "mcp_servers": 49,
   "max_parallel_sessions": 17
  },
  "months": [
@@ -135,111 +135,135 @@
    "permission_modes": {
     "bypassPermissions": 578,
     "default": 1287,
-    "auto": 6433,
-    "acceptEdits": 263
+    "acceptEdits": 263,
+    "auto": 6433
+   }
+  },
+  {
+   "month": "2026-11",
+   "sessions": 3082,
+   "subagent_sessions": 5430,
+   "human_prompts": 23844,
+   "tool_calls": 229342,
+   "median_parallel": 7,
+   "max_parallel": 17,
+   "models": {
+    "claude-opus-5-5": 223858,
+    "claude-sonnet-5-5": 107350,
+    "claude-fable-5-2": 40491,
+    "claude-haiku-5-5": 8696,
+    "claude-fable-5-1": 20
+   },
+   "interactive_sessions": 227,
+   "automated_sessions": 2855,
+   "permission_modes": {
+    "default": 933,
+    "auto": 7168,
+    "bypassPermissions": 806,
+    "acceptEdits": 391
    }
   }
  ],
  "tools_top": [
   [
    "Bash",
-   232705
+   358660
   ],
   [
    "Read",
-   54886
-  ],
-  [
-   "WebFetch",
-   39581
-  ],
-  [
-   "WebSearch",
-   37174
+   97811
   ],
   [
    "MCP",
-   36140
+   57599
+  ],
+  [
+   "WebFetch",
+   47792
+  ],
+  [
+   "WebSearch",
+   42178
   ],
   [
    "ToolSearch",
-   11878
+   17269
   ],
   [
    "Edit",
-   11262
-  ],
-  [
-   "StructuredOutput",
-   6174
+   15591
   ],
   [
    "Artifact",
-   5617
+   10132
   ],
   [
-   "Write",
-   3660
+   "StructuredOutput",
+   6789
   ],
   [
    "Grep",
-   2672
+   6149
   ],
   [
-   "Agent",
-   2524
-  ],
-  [
-   "SendMessage",
-   2499
+   "Write",
+   4989
   ],
   [
    "Skill",
-   2085
+   3284
+  ],
+  [
+   "SendMessage",
+   3256
+  ],
+  [
+   "Agent",
+   2865
   ],
   [
    "Glob",
-   643
+   1179
+  ],
+  [
+   "ArtifactComments",
+   1005
+  ],
+  [
+   "TaskStop",
+   920
+  ],
+  [
+   "PushNotification",
+   905
+  ],
+  [
+   "Monitor",
+   821
   ],
   [
    "ScheduleWakeup",
-   604
+   619
+  ],
+  [
+   "SendUserFile",
+   603
   ],
   [
    "TaskUpdate",
    564
   ],
   [
-   "Monitor",
-   533
-  ],
-  [
-   "SendUserFile",
-   503
-  ],
-  [
-   "PushNotification",
-   479
-  ],
-  [
    "AskUserQuestion",
-   445
+   487
   ],
   [
    "TaskCreate",
    362
   ],
   [
-   "TaskStop",
-   262
-  ],
-  [
-   "Workflow",
-   154
-  ],
-  [
-   "ListAgents",
-   140
+   "SubagentHandback",
+   303
   ]
  ]
 }
