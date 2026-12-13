@@ -39,6 +39,10 @@ python3 -m http.server --directory site
 
 `scripts/update.sh --push` commits and pushes the new aggregates; on the author's machine it runs on the 2nd of each month and publishes completed months only, so the data never shows which days or hours were worked.
 
+## Notes
+
+- [Five primitives, and the rule each incident left behind](always-on.md): the five primitives of Anthropic's "Building always-on agents" (November 2026), compared with this setup, one incident per rule.
+
 ## Licence
 
 Code MIT. Text and charts CC BY 4.0.

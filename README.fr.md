@@ -39,6 +39,10 @@ python3 -m http.server --directory site
 
 `scripts/update.sh --push` commite et pousse les nouveaux agrégats ; sur la machine de l'auteur, il tourne le 2 de chaque mois et ne publie que les mois terminés : les données ne disent jamais quels jours ni à quelles heures on a travaillé.
 
+## Notes
+
+- [Cinq primitives, et la règle que chaque incident a laissée](always-on.fr.md) : les cinq primitives de « Building always-on agents » d'Anthropic (novembre 2026), comparées à cette installation, un incident par règle.
+
 ## Licence
 
 Code MIT. Textes et graphiques CC BY 4.0.
