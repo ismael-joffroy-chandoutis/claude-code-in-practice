@@ -41,7 +41,7 @@ python3 -m http.server --directory site
 
 ## Notes
 
-- [Cinq primitives, et la règle que chaque incident a laissée](always-on.fr.md) : les cinq primitives de « Building always-on agents » d'Anthropic (novembre 2026), comparées à cette installation, un incident par règle.
+- [Cinq primitives, et les garde-fous qui vont avec](always-on.fr.md) : les cinq primitives de « Building always-on agents » d'Anthropic (novembre 2026), comparées à cette installation, un risque par règle.
 
 ## Licence
 
