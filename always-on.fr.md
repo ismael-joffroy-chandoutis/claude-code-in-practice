@@ -14,7 +14,7 @@ C'est la primitive la plus travaillée ici, parce que c'est la seule dont l'erre
 - **Un envoi programmé est idempotent.** En juillet, le même message est parti trois fois. Depuis, un marqueur est posé au premier succès et tout renvoi est refusé tant qu'il existe.
 - **Un essai à blanc ne peut pas envoyer.** En octobre, deux essais censés être à blanc sont partis pour de vrai, parce que le mode « à blanc » dépendait d'une variable d'environnement effacée au lancement. Depuis, un script n'envoie que s'il reçoit l'argument `--envoi-reel`.
 - **Un texte différé relit la boîte avant de partir.** En septembre, un texte a été préparé à midi et validé à 15 h, alors que le destinataire avait écrit entre-temps. Depuis, une garde de fraîcheur cherche tout message du destinataire, et des organismes cités, arrivé depuis l'armement. S'il y en a un, le script s'abstient et le signale.
-- **Le rythme est celui de qui reçoit.** En septembre, quatre mails sont partis en douze heures vers des proches qui traversaient une période difficile. Depuis, la règle est d'un envoi par jour au plus vers une même personne, et cet envoi porte l'état du dossier plutôt que la dernière trouvaille.
+- **Le rythme est celui de qui reçoit.** En septembre, quatre mails sont partis en douze heures vers une même personne. Depuis, la règle est d'un envoi par jour au plus vers une même personne, et cet envoi porte l'état du dossier plutôt que la dernière trouvaille.
 
 Le journal de la barrière d'envoi est publié chaque mois sur la [page](https://ismael-joffroy-chandoutis.github.io/claude-code-in-practice/). Novembre 2026 : 272 envois autorisés après un go, 66 tentatives bloquées.
 

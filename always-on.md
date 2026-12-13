@@ -14,7 +14,7 @@ This is the most worked-on primitive here, because it is the only one whose mist
 - **A scheduled send is idempotent.** In July, the same message went out three times. Since then, a flag is set on the first success and any resend is refused while it exists.
 - **A dry run cannot send.** In October, two supposed dry runs went out for real, because the dry-run mode depended on an environment variable that was wiped at launch. Since then, a script sends only when it receives the argument `--envoi-reel`.
 - **A delayed text re-reads the inbox before it leaves.** In September, a text was written at noon and approved at 3 pm, while the recipient had written in between. Since then, a freshness guard looks for any message from the recipient, and from the organisations named, that arrived after arming. If it finds one, the script holds back and says so.
-- **The pace is the recipient's.** In September, four emails went out in twelve hours to relatives going through a hard time. Since then, the rule is one send per day at most to the same person, and that send carries the state of the matter rather than the latest finding.
+- **The pace is the recipient's.** In September, four emails went out in twelve hours to the same person. Since then, the rule is one send per day at most to the same person, and that send carries the state of the matter rather than the latest finding.
 
 The sending gate's log is published monthly on the [page](https://ismael-joffroy-chandoutis.github.io/claude-code-in-practice/). November 2026: 272 sends approved after a go, 66 attempts blocked.
 
